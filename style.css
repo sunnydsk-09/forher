@@ -1,0 +1,112 @@
+ body {
+      font-family: 'Poppins', sans-serif;
+      background: #ffe6f0; /* soft pink background */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .question-box {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px;
+      text-align: center;
+      max-width: 500px;
+      animation: fadeIn 2s ease;
+      position: relative;
+      z-index: 10;
+      border-radius: 30px;
+      border: 6px solid #ff69b4;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .question-box::before,
+    .question-box::after {
+      content: "🎀";
+      position: absolute;
+      font-size: 40px;
+      top: -25px;
+      color: #ff69b4;
+    }
+    .question-box::before { left: -25px; }
+    .question-box::after { right: -25px; }
+
+    .greeting {
+      font-size: 40px;
+      font-weight: 700;
+      color: #ff1493;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px #ffc0cb;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #5c2e91;
+      margin-bottom: 30px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .btn {
+      padding: 12px 30px;
+      margin: 10px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #6a5acd, #836fff);
+      color: white;
+    }
+
+    #noBtn {
+      background: linear-gradient(135deg, #ff6f61, #ff8566);
+      color: white;
+    }
+
+    .emoji {
+      position: absolute;
+      font-size: 28px;
+      opacity: 0.7;
+      animation: float 6s infinite ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .question-box {
+        width: 90%;
+        padding: 20px;
+      }
+      .greeting {
+        font-size: 32px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      .btn {
+        font-size: 16px;
+        padding: 10px 20px;
+      }
+    }

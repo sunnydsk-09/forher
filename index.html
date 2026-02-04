@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Special Question</title>
+<link rel ="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="question-box" id="box">
+    <div class="greeting">Hey Pookie 🎀</div>
+    <h1>🌸 Will you come to Vrindavan with me? 🌸</h1>
+    <div id="buttons">
+      <button id="yesBtn" class="btn">Yes</button>
+      <button id="noBtn" class="btn">No</button>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const buttonsDiv = document.getElementById("buttons");
+
+    // Yes button flow
+    yesBtn.addEventListener("click", () => {
+      buttonsDiv.innerHTML = `
+        <div style="margin-top:20px; font-size:18px; color:#5c2e91; font-weight:500;">
+          Hurrey!! finally trip confirm kar di 🌸✨<br>
+          Kab chale? Jab tu bol degi chal denge 🧸🎀
+        </div>
+      `;
+    });
+
+    // No button flow
+    noBtn.addEventListener("mouseover", () => {
+      if (noBtn.textContent === "No") {
+        noBtn.textContent = "Kanhu se bolu";
+      }
+    });
+
+    noBtn.addEventListener("click", () => {
+      if (noBtn.textContent === "Kanhu se bolu") {
+        noBtn.textContent = "Yes";
+        noBtn.addEventListener("click", () => {
+          buttonsDiv.innerHTML = `
+            <div style="margin-top:20px; font-size:18px; color:#5c2e91; font-weight:500;">
+              Hurrey!! finally trip confirm kar di 🌸✨<br>
+              Kab chale? Jab tu bol degi chal denge 🧸🎀
+            </div>
+          `;
+        });
+      }
+    });
+
+    // Scatter emojis
+    const emojis = ["🧸","🎀","✨","🌸"];
+    for (let i = 0; i < 80; i++) {
+      const emoji = document.createElement("div");
+      emoji.classList.add("emoji");
+      emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      emoji.style.top = Math.random() * window.innerHeight + "px";
+      emoji.style.left = Math.random() * window.innerWidth + "px";
+      document.body.appendChild(emoji);
+    }
+  </script>
+</body>
+</html>
